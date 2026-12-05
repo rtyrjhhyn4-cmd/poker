@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ポーカー精算ツール</title>
+
+<style>
+body{
+    font-family:sans-serif;
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+    background:#f5f5f5;
+}
+.card{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+h1{
+    text-align:center;
+}
+label{
+    display:block;
+    margin-top:10px;
+}
+input,select{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    box-sizing:border-box;
+}
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#0078d4;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+.result{
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+    color:#0078d4;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ポーカー精算ツール</h1>
+
+<div class="card">
+
+<label>レート（開始持ち点2000点）</label>
+<select id="rate">
+    <option value="150">30000円</option>
+    <option value="250">50000円</option>
+    <option value="500">100000円</option>
+</select>
+
+<label>10点チップ残枚数</label>
+<input type="number" id="c10" value="0">
+
+<label>20点チップ残枚数</label>
+<input type="number" id="c20" value="0">
+
+<label>50点チップ残枚数</label>
+<input type="number" id="c50" value="0">
+
+<label>100点チップ残枚数</label>
+<input type="number" id="c100" value="0">
+
+<label>500点チップ残枚数</label>
+<input type="number" id="c500" value="0">
+
+<button onclick="calc()">計算</button>
+
+<div class="result" id="result">
+現在の金額：0円
+</div>
+
+</div>
+
+<script>
+function calc(){
+
+    const rate = Number(document.getElementById("rate").value);
+
+    const point =
+        Number(document.getElementById("c10").value) * 10 +
+        Number(document.getElementById("c20").value) * 20 +
+        Number(document.getElementById("c50").value) * 50 +
+        Number(document.getElementById("c100").value) * 100 +
+        Number(document.getElementById("c500").value) * 500;
+
+    const diff = point - 2000;
+    const money = diff * rate / 10;
+
+    document.getElementById("result").innerHTML =
+        `持ち点：${point}点<br>収支：${money.toLocaleString()}円`;
+}
+</script>
+
+</body>
+</html>
